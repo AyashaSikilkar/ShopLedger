@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger architecture</title>
+  <desc id="desc">Browser, Express server, four routers, ten library modules, configuration and JSON storage. A numbered sequence traces order placement. Purple marks the invoice module.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#526985"/>
+    </marker>
+    <style>
+      text { font: 14px system-ui, sans-serif; fill: #172942; }
+      .title { font-size: 32px; font-weight: 750; }
+      .section { font-size: 18px; font-weight: 700; }
+      .name { font-size: 15px; font-weight: 700; }
+      .detail { font-size: 13px; fill: #425773; }
+      .panel { fill: #eaf0f8; stroke: #ccd8e8; }
+      .card { fill: #fff; stroke: #c5d2e3; }
+      .ticket { fill: #f2e8ff; stroke: #8352ba; }
+      .ticket-text { fill: #59288a; }
+      .arrow { fill: none; stroke: #526985; stroke-width: 1.6; marker-end: url(#arrow); }
+      .step { fill: #214b75; }
+      .number { fill: #fff; font-weight: 700; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1200" height="800" fill="#f6f8fc"/>
+  <text class="title" x="32" y="53">ShopLedger architecture</text>
+  <rect class="ticket" x="781" y="37" width="15" height="15" rx="3"/>
+  <text x="805" y="50">Ticket module</text>
+  <path class="arrow" d="M924 44 H955"/>
+  <text x="967" y="50">Request, call, or file access</text>
+
+  <g aria-label="Browser and Express">
+    <rect class="card" x="32" y="78" width="290" height="70" rx="10"/>
+    <text class="name" x="49" y="104">Browser UI · public/</text>
+    <text class="detail" x="49" y="128">POS, orders, Khata, and audit screens</text>
+    <path class="arrow" d="M322 113 H348"/>
+    <rect class="card" x="350" y="78" width="418" height="70" rx="10"/>
+    <text class="name" x="367" y="104">server.js</text>
+    <text class="detail" x="367" y="128">Serves static UI, mounts /api, and serves invoice HTML</text>
+    <path class="arrow" d="M559 148 V170"/>
+  </g>
+
+  <g aria-label="API routers">
+    <rect class="panel" x="32" y="170" width="736" height="116" rx="12"/>
+    <text class="section" x="49" y="197">routes/ · mounted at /api</text>
+    <rect class="card" x="48" y="211" width="164" height="57" rx="7"/>
+    <text class="name" x="60" y="233">products.js</text>
+    <text class="detail" x="60" y="253">Catalog and coupons</text>
+    <rect class="card" x="225" y="211" width="164" height="57" rx="7"/>
+    <text class="name" x="237" y="233">orders.js</text>
+    <text class="detail" x="237" y="253">Create, view, cancel</text>
+    <rect class="card" x="402" y="211" width="164" height="57" rx="7"/>
+    <text class="name" x="414" y="233">customers.js</text>
+    <text class="detail" x="414" y="253">Khata and settlements</text>
+    <rect class="card" x="579" y="211" width="173" height="57" rx="7"/>
+    <text class="name" x="591" y="233">reports.js</text>
+    <text class="detail" x="591" y="253">Reports, preview, export</text>
+    <path class="arrow" d="M400 286 V309"/>
+  </g>
+
+  <g aria-label="Libraries">
+    <rect class="panel" x="32" y="310" width="736" height="340" rx="12"/>
+    <text class="section" x="49" y="337">lib/</text>
+    <g class="card">
+      <rect x="48" y="350" width="222" height="60" rx="7"/>
+      <rect x="283" y="350" width="222" height="60" rx="7"/>
+      <rect x="518" y="350" width="234" height="60" rx="7"/>
+      <rect x="48" y="421" width="222" height="60" rx="7"/>
+      <rect x="283" y="421" width="222" height="60" rx="7"/>
+      <rect x="518" y="421" width="234" height="60" rx="7"/>
+      <rect x="48" y="492" width="222" height="60" rx="7"/>
+      <rect x="283" y="492" width="222" height="60" rx="7"/>
+      <rect x="48" y="563" width="222" height="60" rx="7"/>
+    </g>
+    <rect class="ticket" x="518" y="492" width="234" height="60" rx="7"/>
+    <text class="name" x="60" y="374">inventory.js</text>
+    <text class="detail" x="60" y="395">Product lookup and stock levels</text>
+    <text class="name" x="295" y="374">pricing.js</text>
+    <text class="detail" x="295" y="395">Checkout totals and line discounts</text>
+    <text class="name" x="530" y="374">tax.js</text>
+    <text class="detail" x="530" y="395">HSN rates and CGST/SGST split</text>
+    <text class="name" x="60" y="445">coupons.js</text>
+    <text class="detail" x="60" y="466">Coupon validation and discounts</text>
+    <text class="name" x="295" y="445">ledger.js</text>
+    <text class="detail" x="295" y="466">Khata charges and settlements</text>
+    <text class="name" x="530" y="445">orders.js</text>
+    <text class="detail" x="530" y="466">Order records and cancellation</text>
+    <text class="name" x="60" y="516">dates.js</text>
+    <text class="detail" x="60" y="537">Date formatting and filters</text>
+    <text class="name" x="295" y="516">reports.js</text>
+    <text class="detail" x="295" y="537">Dashboard and GST reconciliation</text>
+    <text class="name ticket-text" x="530" y="516">invoice.js</text>
+    <text class="detail ticket-text" x="530" y="537">Recalculates and prints invoices</text>
+    <text class="name" x="60" y="587">store.js</text>
+    <text class="detail" x="60" y="608">JSON reads, writes, and audit log</text>
+    <text class="detail" x="296" y="579">GET /orders/:id/invoice is handled by server.js.</text>
+    <text class="detail" x="296" y="600">It reads the order and calls invoice.render().</text>
+    <text class="detail" x="296" y="621">reports.js also calls invoice.computeInvoiceFigures().</text>
+    <path class="arrow" d="M159 623 V676"/>
+  </g>
+
+  <g aria-label="Storage and configuration">
+    <rect class="card" x="32" y="676" width="340" height="81" rx="10"/>
+    <text class="name" x="49" y="703">data/db.json</text>
+    <text class="detail" x="49" y="725">Products, orders, customer balances,</text>
+    <text class="detail" x="49" y="744">settlements, audit entries, and ID counters</text>
+    <rect class="card" x="393" y="676" width="375" height="81" rx="10"/>
+    <text class="name" x="410" y="703">config.js</text>
+    <text class="detail" x="410" y="725">Port, shop identity, GST slabs, coupons,</text>
+    <text class="detail" x="410" y="744">inventory defaults, and admin export key</text>
+  </g>
+
+  <g aria-label="Order placement sequence">
+    <rect class="panel" x="790" y="78" width="378" height="679" rx="12"/>
+    <text class="section" x="812" y="112">Placing an order</text>
+    <path d="M824 151 V676" stroke="#b9cbe0" stroke-width="2"/>
+    <circle class="step" cx="824" cy="151" r="14"/>
+    <text class="number" x="824" y="156">1</text>
+    <text class="name" x="849" y="155">Submit the cart</text>
+    <text class="detail" x="849" y="177">Browser sends POST /api/orders through</text>
+    <text class="detail" x="849" y="195">server.js to routes/orders.js.</text>
+
+    <circle class="step" cx="824" cy="234" r="14"/>
+    <text class="number" x="824" y="239">2</text>
+    <text class="name" x="849" y="238">Load data and check stock</text>
+    <text class="detail" x="849" y="260">store.read() loads the JSON file.</text>
+    <text class="detail" x="849" y="278">inventory.find() resolves catalog items.</text>
+    <text class="detail" x="849" y="296">inventory.check() checks sellable stock.</text>
+
+    <circle class="step" cx="824" cy="335" r="14"/>
+    <text class="number" x="824" y="340">3</text>
+    <text class="name" x="849" y="339">Validate coupon and price the order</text>
+    <text class="detail" x="849" y="361">coupons.validate() checks a supplied code.</text>
+    <text class="detail" x="849" y="379">pricing.computeTotals() applies the discount</text>
+    <text class="detail" x="849" y="397">before GST using tax.getRateForItem().</text>
+
+    <circle class="step" cx="824" cy="436" r="14"/>
+    <text class="number" x="824" y="441">4</text>
+    <text class="name" x="849" y="440">Charge Khata if selected</text>
+    <text class="detail" x="849" y="462">ledger.chargeOrderToKhata() checks credit</text>
+    <text class="detail" x="849" y="480">and updates the customer balance.</text>
+
+    <circle class="step" cx="824" cy="519" r="14"/>
+    <text class="number" x="824" y="524">5</text>
+    <text class="name" x="849" y="523">Deduct stock and record the order</text>
+    <text class="detail" x="849" y="545">inventory.reserve() deducts physical stock.</text>
+    <text class="detail" x="849" y="563">orders.add() saves the ID, date, items,</text>
+    <text class="detail" x="849" y="581">customer, payment, status, coupon, and totals.</text>
+
+    <circle class="step" cx="824" cy="620" r="14"/>
+    <text class="number" x="824" y="625">6</text>
+    <text class="name" x="849" y="624">Persist changes and reply</text>
+    <text class="detail" x="849" y="646">store.appendAudit() logs ORDER_CREATED.</text>
+    <text class="detail" x="849" y="664">store.write() rewrites data/db.json.</text>
+    <text class="detail" x="849" y="682">The route returns HTTP 201 with the order.</text>
+  </g>
+</svg>
